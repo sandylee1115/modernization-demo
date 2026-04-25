@@ -1,0 +1,36 @@
+# Spring Boot 應用程式配置
+# 對應 .NET Core 的 appsettings.json
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: account-api
+  
+  # Jackson JSON 配置
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+    default-property-inclusion: non_null
+
+# 日誌配置
+logging:
+  level:
+    root: INFO
+    com.kgi.account: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Actuator 健康檢查端點
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
