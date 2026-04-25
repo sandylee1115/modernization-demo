@@ -47,3 +47,11 @@ yarn-error.log*
 
 # Dependencies
 node_modules/
+
+# Bob Shell
+.bob/
+
+# Sensitive files
+mcp_settings.json
+post_comment.py
+issue_comment.json
